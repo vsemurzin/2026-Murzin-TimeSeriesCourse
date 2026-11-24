@@ -30,7 +30,7 @@ def compute_mp(ts1: np.ndarray, m: int, exclusion_zone: int = None, ts2: np.ndar
     if ts2 is None:
         mp = stumpy.stump(ts1, m)
     else:
-        mp = stumpy.stump(ts1, m, ts2)
+        mp = stumpy.stump(ts1, m, ts2, ignore_trivial=False)
 
     return {'mp': mp[:, 0],
             'mpi': mp[:, 1],
